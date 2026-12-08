@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { site, nav } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : !href.includes('#') && path.startsWith(href);
+---
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" class="brand">
+      <span class="brand-name">{site.short}</span>
+      <span class="brand-role">{site.role}</span>
+    </a>
+
+    <nav class="nav" aria-label="Babban menu">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="end">
+      <div class="theme-desktop"><ThemeSwitch /></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buɗe menu">
+        <Icon name="menu" class="i-open" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="sheet" hidden>
+    <nav class="wrap" aria-label="Menu na waya">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <div class="sheet-theme"><span>Launi</span><ThemeSwitch /></div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--glass);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header); }
+
+  .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.2; }
+  .brand-name { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
+  .brand-role { font-size: 0.8125rem; color: var(--muted); }
+
+  .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav a {
+    display: block; padding: 8px 14px; border-radius: 10px;
+    font-size: 0.9375rem; color: var(--text-2); text-decoration: none;
+  }
+  .nav a:hover { color: var(--text); background: var(--soft); }
+  .nav a[aria-current='page'] { color: var(--accent); font-weight: 500; }
+
+  .end { display: flex; align-items: center; gap: 8px; }
+  .menu-btn {
+    display: none; place-items: center; width: 42px; height: 42px;
+    border: 0; border-radius: 12px; background: var(--soft); cursor: pointer;
+  }
+  .menu-btn .i-close { display: none; }
+  .menu-btn[aria-expanded='true'] .i-open { display: none; }
+  .menu-btn[aria-expanded='true'] .i-close { display: block; }
+
+  .sheet { border-top: 1px solid var(--line); padding-block: 12px 20px; }
+  .sheet ul { list-style: none; margin: 0; padding: 0; }
+  .sheet a {
+    display: block; padding: 14px 4px; font-size: 1.125rem; font-weight: 500;
+    text-decoration: none; border-bottom: 1px solid var(--line);
+  }
+  .sheet a[aria-current='page'] { color: var(--accent); }
+  .sheet-theme { display: flex; align-items: center; justify-content: space-between; padding: 18px 4px 0; color: var(--muted); font-size: 0.9375rem; }
+
+  @media (max-width: 860px) {
+    .nav, .theme-desktop { display: none; }
+    .menu-btn { display: grid; }
+  }
+  @media (min-width: 861px) { .sheet { display: none; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const sheet = document.getElementById('mobile-menu')!;
+  function setOpen(open: boolean) {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Rufe menu' : 'Buɗe menu');
+    sheet.hidden = !open;
+  }
+  btn.addEventListener('click', () => setOpen(sheet.hidden));
+  sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !sheet.hidden) { setOpen(false); btn.focus(); }
+  });
+</script>

@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+const options = [
+  { value: 'system', icon: 'monitor', label: 'Bi na na’ura' },
+  { value: 'light', icon: 'sun', label: 'Haske' },
+  { value: 'dark', icon: 'moon', label: 'Duhu' },
+];
+---
+<div class="theme" role="group" aria-label="Yanayin launi">
+  {options.map((o) => (
+    <button type="button" data-theme-set={o.value} aria-pressed="false" title={o.label}>
+      <Icon name={o.icon} size={16} />
+      <span class="sr-only">{o.label}</span>
+    </button>
+  ))}
+</div>
+
+<style>
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 12px; }
+  button {
+    display: grid; place-items: center; width: 32px; height: 30px;
+    border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer;
+  }
+  button:hover { color: var(--text); }
+  button[aria-pressed='true'] { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+</style>
+
+<script>
+  const root = document.documentElement;
+  function mark() {
+    const current = localStorage.getItem('theme') || 'system';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeSet === current));
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.themeSet!;
+      if (v === 'system') { localStorage.removeItem('theme'); delete root.dataset.theme; }
+      else { localStorage.setItem('theme', v); root.dataset.theme = v; }
+      mark();
+    });
+  });
+  mark();
+</script>
