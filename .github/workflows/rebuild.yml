@@ -1,0 +1,19 @@
+# Rebuild the site once a day so new YouTube videos and Drive books appear on their own.
+# Needs the repository secret CF_DEPLOY_HOOK (a Cloudflare Pages deploy hook URL).
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 5 * * *' # 05:00 UTC = 06:00 in Kano
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "CF_DEPLOY_HOOK is not set yet, skipping."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Build started."
