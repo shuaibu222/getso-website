@@ -5,6 +5,11 @@ import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import portrait from '../assets/getso-1.jpg';
 import lecture from '../assets/getso-2.jpg';
+import VideoCard from '../components/VideoCard.astro';
+import { getYouTube } from '../lib/youtube';
+
+const { videos } = await getYouTube();
+const latest = videos.slice(0, 3);
 
 const facts = [
   { k: 'PhD', v: 'Nazarin Musulunci, 2013' },
@@ -29,7 +34,7 @@ const study = [
         <p class="lead">Masani na addinin Musulunci, malami, kuma marubuci. Yana koyarwa da bincike a Kano.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#tarihi">Karanta tarihinsa</a>
-          <a class="btn btn-soft" href="/bidiyo"><Icon name="play" size={16} /> Kalli karatuttuka</a>
+          <a class="btn btn-line" href="/bidiyo"><Icon name="play" size={16} /> Kalli karatuttuka</a>
         </div>
       </div>
       <div class="hero-photo">
@@ -97,6 +102,22 @@ const study = [
       </div>
     </div>
   </section>
+
+  <!-- Latest videos -->
+  {latest.length > 0 && (
+    <section id="bidiyo" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="title">Sabbin karatuttuka</h2>
+            <p class="lead">Bidiyo na baya-bayan nan daga tashar YouTube ta Malam.</p>
+          </div>
+          <a class="link-arrow" href="/bidiyo">Dukkan bidiyo <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="grid-3">{latest.map((v) => <VideoCard video={v} />)}</div>
+      </div>
+    </section>
+  )}
 
   <!-- Contact -->
   <section id="tuntuba" class="section">

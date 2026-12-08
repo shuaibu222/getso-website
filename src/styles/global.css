@@ -6,6 +6,7 @@
   --soft: light-dark(#f5f5f7, #1c1c1e);
   --soft-2: light-dark(#ececf0, #26262a);
   --line: light-dark(#e8e8ed, #2c2c2e);
+  --line-strong: light-dark(#d2d2d7, #3a3a3c);
   --text: light-dark(#1d1d1f, #f5f5f7);
   --text-2: light-dark(#3a3a3c, #d1d1d6);
   --muted: light-dark(#6e6e73, #a1a1a6);
@@ -79,8 +80,8 @@ button { font: inherit; color: inherit; }
 }
 .btn-primary { background: var(--fill); color: var(--on-fill); }
 .btn-primary:hover { background: var(--fill-hover); }
-.btn-soft { background: var(--soft); color: var(--text); }
-.btn-soft:hover { background: var(--soft-2); }
+.btn-line { background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn-line:hover { box-shadow: inset 0 0 0 1px var(--muted); }
 .btn-sm { height: 40px; padding: 0 16px; border-radius: 12px; font-size: 0.875rem; }
 
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 500; text-decoration: none; font-size: 0.9375rem; }
