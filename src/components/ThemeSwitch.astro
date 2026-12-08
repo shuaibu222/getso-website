@@ -1,12 +1,14 @@
 ---
 import Icon from './Icon.astro';
+import { langFromUrl, t } from '../i18n';
+const ui = t(langFromUrl(Astro.url)).ui;
 const options = [
-  { value: 'system', icon: 'monitor', label: 'Bi na na’ura' },
-  { value: 'light', icon: 'sun', label: 'Haske' },
-  { value: 'dark', icon: 'moon', label: 'Duhu' },
+  { value: 'system', icon: 'monitor', label: ui.themeSystem },
+  { value: 'light', icon: 'sun', label: ui.themeLight },
+  { value: 'dark', icon: 'moon', label: ui.themeDark },
 ];
 ---
-<div class="theme" role="group" aria-label="Yanayin launi">
+<div class="theme" role="group" aria-label={ui.theme}>
   {options.map((o) => (
     <button type="button" data-theme-set={o.value} aria-pressed="false" title={o.label}>
       <Icon name={o.icon} size={16} />

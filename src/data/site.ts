@@ -1,18 +1,13 @@
-// Everything about the person and the site in one place.
+// Facts that are the same in every language. Words live in src/i18n.
 // Phone, email and other social links stay empty until the real ones are confirmed.
 
 export const site = {
   url: 'https://getso.pages.dev',
-  name: 'Dr. Abdullah Muhammad Getso',
-  short: 'Dr. Abdullah Getso',
-  role: 'Masanin Addinin Musulunci',
-  description:
-    'Dr. Abdullah Muhammad Getso: masani na addinin Musulunci, malami, kuma marubuci daga Kano. Tarihin rayuwarsa, littattafansa da karatuttukansa.',
-  address: 'Cibiyar Imam al-Bukhari ta Bincike da Fassara, Kano, Nijeriya',
   phone: '',
   email: '',
   youtube: {
     url: 'https://www.youtube.com/@DrAbdullahiGetso',
+    handle: '@DrAbdullahiGetso',
     channelId: 'UCMNemwIpTU_PAAGZwzGW_kw',
   },
   driveFolderId: '154FS7VVzwGpEwFlVyECjLtktGJHvaFQK',
@@ -25,9 +20,9 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Gida', href: '/' },
-  { label: 'Tarihi', href: '/#tarihi' },
-  { label: 'Bidiyo', href: '/bidiyo' },
-  { label: 'Littattafai', href: '/littattafai' },
-  { label: 'Tuntuɓa', href: '/#tuntuba' },
-];
+  { key: 'home', href: '/' },
+  { key: 'bio', href: '/#tarihi' },
+  { key: 'videos', href: '/bidiyo' },
+  { key: 'books', href: '/littattafai' },
+  { key: 'contact', href: '/#tuntuba' },
+] as const;

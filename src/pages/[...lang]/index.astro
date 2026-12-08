@@ -1,50 +1,42 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
-import portrait from '../assets/portrait.jpg';
-import lecture from '../assets/lecture.jpg';
-import VideoCard from '../components/VideoCard.astro';
-import { getYouTube } from '../lib/youtube';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { site } from '../../data/site';
+import { getYouTube } from '../../lib/youtube';
+import { langPaths, localize, t, type Lang } from '../../i18n';
+import portrait from '../../assets/portrait.jpg';
+import lecture from '../../assets/lecture.jpg';
 
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
 const { videos } = await getYouTube();
 const latest = videos.slice(0, 3);
-
-const facts = [
-  { k: 'PhD', v: 'Nazarin Musulunci, 2013' },
-  { k: 'Madina', v: 'Jami’ar Islamiyya, 1993 – 1997' },
-  { k: 'Kano', v: 'Cibiyar Imam al-Bukhari' },
-];
-
-const study = [
-  { when: '1985 – 1991', what: 'Makarantar Kimiyyar Larabci ta Kano' },
-  { when: '1993 – 1997', what: 'Jami’ar Islamiyya ta Madina: digiri na farko a fannin Shari’a' },
-  { when: '2004', what: 'Digiri na biyu a fannin Nazarin Musulunci' },
-  { when: '2013', what: 'Digiri na uku (PhD) a fannin Nazarin Musulunci' },
-];
 ---
 <Base>
   <!-- Hero -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <span class="eyebrow">Malami · Marubuci · Mai bincike</span>
-        <h1>{site.name}</h1>
-        <p class="lead">Masani na addinin Musulunci, malami, kuma marubuci. Yana koyarwa da bincike a Kano.</p>
+        <span class="eyebrow">{d.hero.eyebrow}</span>
+        <h1>{d.name}</h1>
+        <p class="lead">{d.hero.lead}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#tarihi">Karanta tarihinsa</a>
-          <a class="btn btn-line" href="/bidiyo"><Icon name="play" size={16} /> Kalli karatuttuka</a>
+          <a class="btn btn-primary" href="#tarihi">{d.hero.readBio}</a>
+          <a class="btn btn-line" href={localize('/bidiyo', lang)}><Icon name="play" size={16} /> {d.hero.watch}</a>
         </div>
       </div>
       <div class="hero-photo">
-        <Image src={portrait} alt={site.name} widths={[480, 864]} sizes="(max-width: 860px) 90vw, 460px" loading="eager" fetchpriority="high" />
+        <Image src={portrait} alt={d.name} widths={[480, 864]} sizes="(max-width: 860px) 90vw, 460px" loading="eager" fetchpriority="high" />
       </div>
     </div>
 
     <div class="wrap">
       <ul class="facts">
-        {facts.map((f) => (
+        {d.facts.map((f) => (
           <li><span class="k">{f.k}</span><span class="v">{f.v}</span></li>
         ))}
       </ul>
@@ -55,49 +47,37 @@ const study = [
   <section id="tarihi" class="section">
     <div class="wrap bio">
       <div class="bio-side">
-        <h2 class="title">Tarihin rayuwa</h2>
-        <p class="lead">Asalinsa, karatunsa da ayyukansa.</p>
+        <h2 class="title">{d.bio.title}</h2>
+        <p class="lead">{d.bio.lead}</p>
       </div>
 
       <div class="bio-body">
         <article>
-          <h3>Sunansa da asalinsa</h3>
-          <p>
-            Sunansa shi ne Abdullah ɗan Muhammad ɗan Uthman ɗan Ali ɗan Sabo ɗan Sulaiman wanda aka fi sani
-            da “Gankai” saboda ƙauyen da yake daga cikin garin Katsina. Sulaiman shi ne wanda ya yi hijira da
-            jama’arsa da dabbobinsa daga jihar Katsina, suka zauna a ƙauyen “Talangash” da ke cikin lardin
-            Gwarzo na jihar Kano a yanzu.
-          </p>
+          <h3>{d.bio.origin.h}</h3>
+          <p>{d.bio.origin.p}</p>
         </article>
 
         <article>
-          <h3>Lakabi da farkon karatu</h3>
-          <p>
-            An fi saninsa da kunyarsa Abu Jabir da Abu Abdurrahman. Lakabinsa shi ne “Getso”, sunan ƙauyen da
-            Alhaji Khamis (Allah ya jikansa) yake zaune. Ya fara karatun Alƙur’ani da ilimin addini tun yana
-            ƙarami a ƙauyensu Talangash.
-          </p>
+          <h3>{d.bio.names.h}</h3>
+          <p>{d.bio.names.p}</p>
         </article>
 
         <figure class="bio-photo">
-          <Image src={lecture} alt="Dr. Abdullah Getso yana karantarwa a masallaci" widths={[640, 1280]} sizes="(max-width: 860px) 90vw, 680px" />
+          <Image src={lecture} alt={d.bio.photoAlt} widths={[640, 1280]} sizes="(max-width: 860px) 90vw, 680px" />
         </figure>
 
         <article>
-          <h3>Ilimi</h3>
+          <h3>{d.bio.study.h}</h3>
           <ol class="timeline">
-            {study.map((s) => (
+            {d.bio.study.items.map((s) => (
               <li><span class="when">{s.when}</span><span>{s.what}</span></li>
             ))}
           </ol>
         </article>
 
         <article>
-          <h3>Ayyukansa</h3>
-          <p>
-            Ya yi aiki a matsayin malami a Kwalejin Shari’a da Dokoki ta Ringim, jihar Jigawa. A yanzu yana ci
-            gaba da bincike da koyarwa a Cibiyar Bincike da Fassara ta Imam al-Bukhari ta Kano.
-          </p>
+          <h3>{d.bio.work.h}</h3>
+          <p>{d.bio.work.p}</p>
         </article>
       </div>
     </div>
@@ -109,10 +89,10 @@ const study = [
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 class="title">Sabbin karatuttuka</h2>
-            <p class="lead">Bidiyo na baya-bayan nan daga tashar YouTube ta Malam.</p>
+            <h2 class="title">{d.latest.title}</h2>
+            <p class="lead">{d.latest.lead}</p>
           </div>
-          <a class="link-arrow" href="/bidiyo">Dukkan bidiyo <Icon name="arrow" size={16} /></a>
+          <a class="link-arrow" href={localize('/bidiyo', lang)}>{d.latest.all} <Icon name="arrow" size={16} class="flip" /></a>
         </div>
         <div class="grid-3">{latest.map((v) => <VideoCard video={v} />)}</div>
       </div>
@@ -124,34 +104,34 @@ const study = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 class="title">Tuntuɓa</h2>
-          <p class="lead">Don tuntuɓar Malam Abdullah ko neman karatuttukansa.</p>
+          <h2 class="title">{d.contact.title}</h2>
+          <p class="lead">{d.contact.lead}</p>
         </div>
       </div>
       <ul class="contact">
         <li>
           <span class="c-icon"><Icon name="pin" /></span>
-          <span class="c-label">Wuri</span>
-          <span class="c-value">{site.address}</span>
+          <span class="c-label">{d.contact.place}</span>
+          <span class="c-value">{d.contact.address}</span>
         </li>
         {site.phone && (
           <li>
             <span class="c-icon"><Icon name="phone" /></span>
-            <span class="c-label">Waya</span>
+            <span class="c-label">{d.contact.phone}</span>
             <a class="c-value" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
           </li>
         )}
         {site.email && (
           <li>
             <span class="c-icon"><Icon name="mail" /></span>
-            <span class="c-label">Imel</span>
+            <span class="c-label">{d.contact.email}</span>
             <a class="c-value" href={`mailto:${site.email}`}>{site.email}</a>
           </li>
         )}
         <li>
           <span class="c-icon"><Icon name="youtube" /></span>
           <span class="c-label">YouTube</span>
-          <a class="c-value" href={site.youtube.url} target="_blank" rel="noopener">@DrAbdullahiGetso</a>
+          <a class="c-value" href={site.youtube.url} target="_blank" rel="noopener" dir="ltr">{site.youtube.handle}</a>
         </li>
       </ul>
     </div>

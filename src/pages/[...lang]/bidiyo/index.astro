@@ -1,36 +1,40 @@
 ---
-import Base from '../../layouts/Base.astro';
-import VideoCard from '../../components/VideoCard.astro';
-import Icon from '../../components/Icon.astro';
-import { getYouTube } from '../../lib/youtube';
-import { site } from '../../data/site';
+import Base from '../../../layouts/Base.astro';
+import VideoCard from '../../../components/VideoCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { getYouTube } from '../../../lib/youtube';
+import { site } from '../../../data/site';
+import { langPaths, localize, t, type Lang } from '../../../i18n';
 
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const v = t(lang).videos;
 const { videos, playlists } = await getYouTube();
 const PAGE = 24;
 ---
-<Base title="Bidiyo" description="Dukkan karatuttuka, wa’azi da jerin bidiyo na Dr. Abdullah Getso.">
+<Base title={v.title} description={v.description}>
   <section class="section page-top">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h1 class="title">Bidiyo</h1>
-          <p class="lead">Karatuttuka da wa’azi daga tashar YouTube ta Malam.</p>
+          <h1 class="title">{v.title}</h1>
+          <p class="lead">{v.lead}</p>
         </div>
-        <a class="btn btn-line" href={site.youtube.url} target="_blank" rel="noopener"><Icon name="youtube" size={18} /> Tashar YouTube</a>
+        <a class="btn btn-line" href={site.youtube.url} target="_blank" rel="noopener"><Icon name="youtube" size={18} /> {v.channel}</a>
       </div>
 
       {playlists.length > 0 && (
         <div class="block">
-          <h2 class="sub">Jerin karatuttuka</h2>
+          <h2 class="sub">{v.playlists}</h2>
           <ul class="lists">
             {playlists.map((p) => (
               <li>
-                <a href={`/bidiyo/${p.id}`} class="list">
+                <a href={localize(`/bidiyo/${p.id}`, lang)} class="list">
                   <span class="cover">
                     <img src={p.cover} alt="" loading="lazy" decoding="async" width="480" height="360" />
                     <span class="count"><Icon name="list" size={14} /> {p.count}</span>
                   </span>
-                  <span class="l-title">{p.title}</span>
+                  <span class="l-title" lang="ha" dir="auto">{p.title}</span>
                 </a>
               </li>
             ))}
@@ -39,16 +43,16 @@ const PAGE = 24;
       )}
 
       <div class="block">
-        {playlists.length > 0 && <h2 class="sub">Sabbin bidiyo</h2>}
+        {playlists.length > 0 && <h2 class="sub">{v.newest}</h2>}
         {videos.length ? (
           <div class="grid-3" id="all-videos">
-            {videos.map((v, i) => <VideoCard video={v} hidden={i >= PAGE} />)}
+            {videos.map((vid, i) => <VideoCard video={vid} hidden={i >= PAGE} />)}
           </div>
         ) : (
-          <p class="empty">Ba a samu bidiyo ba a yanzu. Duba tashar YouTube.</p>
+          <p class="empty">{v.empty}</p>
         )}
         {videos.length > PAGE && (
-          <div class="more"><button type="button" class="btn btn-line" id="more" data-step={PAGE}>Nuna ƙari</button></div>
+          <div class="more"><button type="button" class="btn btn-line" id="more" data-step={PAGE}>{v.more}</button></div>
         )}
       </div>
     </div>
@@ -64,7 +68,7 @@ const PAGE = 24;
   .cover { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--soft); }
   .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
   .list:hover img { transform: scale(1.03); }
-  .count { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgb(17 17 19 / 0.78); color: #fff; font-size: 0.8125rem; font-weight: 500; }
+  .count { position: absolute; inset-inline-end: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgb(17 17 19 / 0.78); color: #fff; font-size: 0.8125rem; font-weight: 500; }
   .l-title { font-weight: 500; line-height: 1.4; }
   .list:hover .l-title { color: var(--accent); }
   .more { display: flex; justify-content: center; margin-top: 48px; }

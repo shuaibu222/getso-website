@@ -2,19 +2,21 @@
 // A picture of the video. The YouTube player loads only when someone presses play.
 import Icon from './Icon.astro';
 import { thumb, formatDate, type Video } from '../lib/youtube';
+import { langFromUrl, t } from '../i18n';
 interface Props { video: Video; hidden?: boolean }
 const { video, hidden } = Astro.props;
+const lang = langFromUrl(Astro.url);
 ---
 <article class="video" hidden={hidden}>
   <div class="frame">
     <button type="button" class="play" data-yt={video.id} data-title={video.title}>
       <img src={thumb(video.id)} alt="" loading="lazy" decoding="async" width="480" height="360" />
       <span class="badge"><Icon name="play" size={22} /></span>
-      <span class="sr-only">Kunna: {video.title}</span>
+      <span class="sr-only">{t(lang).ui.play}: {video.title}</span>
     </button>
   </div>
-  <h3 class="v-title">{video.title}</h3>
-  {video.published && <p class="v-date">{formatDate(video.published)}</p>}
+  <h3 class="v-title" lang="ha" dir="auto">{video.title}</h3>
+  {video.published && <p class="v-date">{formatDate(video.published, lang)}</p>}
 </article>
 
 <style>

@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import VideoCard from '../../../components/VideoCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { getYouTube, type Playlist } from '../../../lib/youtube';
+import { langPaths, localize, t, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const { playlists } = await getYouTube();
+  return langPaths().flatMap(({ params, props }) =>
+    playlists.map((p) => ({ params: { ...params, id: p.id }, props: { ...props, playlist: p } })),
+  );
+}
+
+const { playlist, lang } = Astro.props as { playlist: Playlist; lang: Lang };
+const v = t(lang).videos;
+---
+<Base title={playlist.title} description={playlist.description || `${v.listOf}: ${playlist.title}`}>
+  <section class="section page-top">
+    <div class="wrap">
+      <a class="back" href={localize('/bidiyo', lang)}><Icon name="back" size={16} class="flip" /> {v.back}</a>
+      <div class="section-head">
+        <div>
+          <h1 class="title" lang="ha" dir="auto">{playlist.title}</h1>
+          <p class="lead">{v.count(playlist.count)}</p>
+        </div>
+        <a class="btn btn-line" href={`https://www.youtube.com/playlist?list=${playlist.id}`} target="_blank" rel="noopener">
+          <Icon name="youtube" size={18} /> {v.openYt}
+        </a>
+      </div>
+      <div class="grid-3">
+        {playlist.videos.map((v) => <VideoCard video={v} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-top { padding-top: clamp(32px, 6vw, 72px); }
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 28px; color: var(--muted); text-decoration: none; font-size: 0.9375rem; }
+  .back:hover { color: var(--accent); }
+</style>

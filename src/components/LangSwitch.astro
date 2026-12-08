@@ -1,0 +1,32 @@
+---
+// Links to this same page in the other languages.
+import { langs, langNames, langFromUrl, switchLang, t } from '../i18n';
+const lang = langFromUrl(Astro.url);
+const short = { ha: 'HA', en: 'EN', ar: 'عربي' } as const;
+---
+<nav class="langs" aria-label={t(lang).ui.language}>
+  {langs.map((l) => (
+    <a
+      href={switchLang(Astro.url, l)}
+      hreflang={l}
+      lang={l}
+      title={langNames[l]}
+      aria-current={l === lang ? 'true' : undefined}
+    >
+      <span aria-hidden="true">{short[l]}</span>
+      <span class="sr-only">{langNames[l]}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .langs { display: inline-flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 12px; }
+  a {
+    display: grid; place-items: center; min-width: 34px; height: 30px; padding: 0 8px;
+    border-radius: 9px; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em;
+    color: var(--muted); text-decoration: none;
+  }
+  a[lang='ar'] { font-family: system-ui, sans-serif; letter-spacing: 0; }
+  a:hover { color: var(--text); }
+  a[aria-current='true'] { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+</style>

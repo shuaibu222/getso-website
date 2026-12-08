@@ -1,30 +1,35 @@
 ---
 import Icon from './Icon.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
-import { site, nav } from '../data/site';
+import LangSwitch from './LangSwitch.astro';
+import { nav } from '../data/site';
+import { langFromUrl, localize, t } from '../i18n';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : !href.includes('#') && path.startsWith(href);
+const lang = langFromUrl(Astro.url);
+const d = t(lang);
+const path = Astro.url.pathname.replace(/^\/(en|ar)(?=\/|$)/, '').replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : !href.includes('#') && path.startsWith(href));
+const links = nav.map((n) => ({ label: d.nav[n.key], href: localize(n.href, lang), active: isActive(n.href) }));
 ---
 <header class="header">
   <div class="wrap bar">
-    <a href="/" class="brand">
-      <span class="brand-name">{site.short}</span>
-      <span class="brand-role">{site.role}</span>
+    <a href={localize('/', lang)} class="brand">
+      <span class="brand-name">{d.short}</span>
+      <span class="brand-role">{d.role}</span>
     </a>
 
-    <nav class="nav" aria-label="Babban menu">
+    <nav class="nav" aria-label={d.ui.mainMenu}>
       <ul>
-        {nav.map((n) => (
-          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        {links.map((n) => (
+          <li><a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <div class="end">
-      <div class="theme-desktop"><ThemeSwitch /></div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buɗe menu">
+      <div class="desktop-only"><LangSwitch /></div>
+      <div class="desktop-only"><ThemeSwitch /></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={d.ui.menuOpen} data-open={d.ui.menuOpen} data-close={d.ui.menuClose}>
         <Icon name="menu" class="i-open" />
         <Icon name="close" class="i-close" />
       </button>
@@ -32,14 +37,17 @@ const isActive = (href: string) =>
   </div>
 
   <div id="mobile-menu" class="sheet" hidden>
-    <nav class="wrap" aria-label="Menu na waya">
-      <ul>
-        {nav.map((n) => (
-          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
-        ))}
-      </ul>
-      <div class="sheet-theme"><span>Launi</span><ThemeSwitch /></div>
-    </nav>
+    <div class="wrap">
+      <nav aria-label={d.ui.mainMenu}>
+        <ul>
+          {links.map((n) => (
+            <li><a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="sheet-row"><span>{d.ui.language}</span><LangSwitch /></div>
+      <div class="sheet-row"><span>{d.ui.themeLabel}</span><ThemeSwitch /></div>
+    </div>
   </div>
 </header>
 
@@ -51,16 +59,16 @@ const isActive = (href: string) =>
     -webkit-backdrop-filter: saturate(180%) blur(18px);
     border-bottom: 1px solid var(--line);
   }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--header); }
 
-  .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.2; }
-  .brand-name { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
-  .brand-role { font-size: 0.8125rem; color: var(--muted); }
+  .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.25; min-width: 0; }
+  .brand-name { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-role { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
 
-  .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
   .nav a {
-    display: block; padding: 8px 14px; border-radius: 10px;
-    font-size: 0.9375rem; color: var(--text-2); text-decoration: none;
+    display: block; padding: 8px 12px; border-radius: 10px;
+    font-size: 0.9375rem; color: var(--text-2); text-decoration: none; white-space: nowrap;
   }
   .nav a:hover { color: var(--text); background: var(--soft); }
   .nav a[aria-current='page'] { color: var(--accent); font-weight: 500; }
@@ -74,20 +82,20 @@ const isActive = (href: string) =>
   .menu-btn[aria-expanded='true'] .i-open { display: none; }
   .menu-btn[aria-expanded='true'] .i-close { display: block; }
 
-  .sheet { border-top: 1px solid var(--line); padding-block: 12px 20px; }
+  .sheet { border-top: 1px solid var(--line); padding-block: 8px 24px; max-height: calc(100dvh - var(--header)); overflow-y: auto; }
   .sheet ul { list-style: none; margin: 0; padding: 0; }
   .sheet a {
     display: block; padding: 14px 4px; font-size: 1.125rem; font-weight: 500;
     text-decoration: none; border-bottom: 1px solid var(--line);
   }
   .sheet a[aria-current='page'] { color: var(--accent); }
-  .sheet-theme { display: flex; align-items: center; justify-content: space-between; padding: 18px 4px 0; color: var(--muted); font-size: 0.9375rem; }
+  .sheet-row { display: flex; align-items: center; justify-content: space-between; padding: 18px 4px 0; color: var(--muted); font-size: 0.9375rem; }
 
-  @media (max-width: 860px) {
-    .nav, .theme-desktop { display: none; }
+  @media (max-width: 1080px) {
+    .nav, .desktop-only { display: none; }
     .menu-btn { display: grid; }
   }
-  @media (min-width: 861px) { .sheet { display: none; } }
+  @media (min-width: 1081px) { .sheet { display: none; } }
 </style>
 
 <script>
@@ -95,11 +103,11 @@ const isActive = (href: string) =>
   const sheet = document.getElementById('mobile-menu')!;
   function setOpen(open: boolean) {
     btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Rufe menu' : 'Buɗe menu');
+    btn.setAttribute('aria-label', (open ? btn.dataset.close : btn.dataset.open) || '');
     sheet.hidden = !open;
   }
   btn.addEventListener('click', () => setOpen(sheet.hidden));
-  sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  sheet.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !sheet.hidden) { setOpen(false); btn.focus(); }
   });

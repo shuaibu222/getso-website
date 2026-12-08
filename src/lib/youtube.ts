@@ -2,6 +2,7 @@
 // With GOOGLE_API_KEY: every upload and every playlist (YouTube Data API v3).
 // Without it: the latest 15 uploads from the public feed, and no playlists.
 import { site } from '../data/site';
+import { dateLocale, type Lang } from '../i18n';
 
 export interface Video { id: string; title: string; published: string }
 export interface Playlist { id: string; title: string; description: string; count: number; cover: string; videos: Video[] }
@@ -12,8 +13,8 @@ const UPLOADS = site.youtube.channelId.replace(/^UC/, 'UU');
 
 export const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
-const fmt = new Intl.DateTimeFormat('ha', { day: 'numeric', month: 'long', year: 'numeric' });
-export const formatDate = (iso: string) => (iso ? fmt.format(new Date(iso)) : '');
+export const formatDate = (iso: string, lang: Lang = 'ha') =>
+  iso ? new Intl.DateTimeFormat(dateLocale[lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso)) : '';
 
 async function api(path: string, params: Record<string, string>) {
   const url = new URL(`${API}/${path}`);
