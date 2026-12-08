@@ -1,0 +1,72 @@
+---
+// Globe button with the current language; opens a small menu with the three languages.
+import Icon from './Icon.astro';
+import { langs, langFromUrl, switchLang, t } from '../i18n';
+const lang = langFromUrl(Astro.url);
+const d = t(lang);
+---
+<div class="lang-menu" data-lang-menu>
+  <button type="button" class="trigger" aria-expanded="false" aria-controls="lang-list" aria-label={`${d.ui.language}: ${d.langNames[lang]}`}>
+    <Icon name="globe" size={17} />
+    <span>{d.langNames[lang]}</span>
+    <Icon name="chevron" size={14} class="chev" />
+  </button>
+  <ul id="lang-list" class="list" hidden>
+    {langs.map((l) => (
+      <li>
+        <a href={switchLang(Astro.url, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>
+          <span>{d.langNames[l]}</span>
+          {l === lang && <Icon name="check" size={16} />}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .lang-menu { position: relative; }
+  .trigger {
+    display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 10px 0 11px;
+    border: 0; border-radius: 12px; background: var(--soft); color: var(--text-2);
+    font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .trigger:hover { color: var(--text); background: var(--soft-2); }
+  .trigger :global(.chev) { color: var(--muted); transition: transform 0.15s ease; }
+  .trigger[aria-expanded='true'] :global(.chev) { transform: rotate(180deg); }
+
+  .list {
+    position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60;
+    min-width: 180px; margin: 0; padding: 6px; list-style: none;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+  }
+  .list a {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px 12px; border-radius: 9px; font-size: 0.9375rem; color: var(--text-2); text-decoration: none;
+  }
+  .list a:hover { background: var(--soft); color: var(--text); }
+  .list a[aria-current='true'] { color: var(--accent); font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .trigger :global(.chev) { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lang-menu]').forEach((menu) => {
+    const btn = menu.querySelector<HTMLButtonElement>('.trigger')!;
+    const list = menu.querySelector<HTMLElement>('.list')!;
+    const setOpen = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); list.hidden = !open; };
+    btn.addEventListener('click', () => {
+      const open = list.hidden;
+      setOpen(open);
+      if (open) list.querySelector<HTMLAnchorElement>('[aria-current]')?.focus();
+    });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) setOpen(false); });
+    menu.addEventListener('keydown', (e) => {
+      const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
+      const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); }
+      else if (e.key === 'ArrowDown' && !list.hidden) { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+      else if (e.key === 'ArrowUp' && !list.hidden) { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+    });
+    menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget as Node)) setOpen(false); });
+  });
+</script>

@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import LangSwitch from './LangSwitch.astro';
+import LangMenu from './LangMenu.astro';
 import { nav } from '../data/site';
 import { langFromUrl, localize, t } from '../i18n';
 
@@ -27,7 +28,7 @@ const links = nav.map((n) => ({ label: d.nav[n.key], href: localize(n.href, lang
     </nav>
 
     <div class="end">
-      <div class="desktop-only"><LangSwitch /></div>
+      <div class="desktop-only"><LangMenu /></div>
       <div class="desktop-only"><ThemeSwitch /></div>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={d.ui.menuOpen} data-open={d.ui.menuOpen} data-close={d.ui.menuClose}>
         <Icon name="menu" class="i-open" />
