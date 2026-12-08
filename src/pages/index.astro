@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
-import portrait from '../assets/getso-1.jpg';
-import lecture from '../assets/getso-2.jpg';
+import portrait from '../assets/portrait.jpg';
+import lecture from '../assets/lecture.jpg';
 import VideoCard from '../components/VideoCard.astro';
 import { getYouTube } from '../lib/youtube';
 
@@ -38,7 +38,7 @@ const study = [
         </div>
       </div>
       <div class="hero-photo">
-        <Image src={portrait} alt={site.name} widths={[400, 650]} sizes="(max-width: 860px) 90vw, 460px" loading="eager" fetchpriority="high" />
+        <Image src={portrait} alt={site.name} widths={[480, 864]} sizes="(max-width: 860px) 90vw, 460px" loading="eager" fetchpriority="high" />
       </div>
     </div>
 
@@ -80,7 +80,7 @@ const study = [
         </article>
 
         <figure class="bio-photo">
-          <Image src={lecture} alt="Dr. Abdullah Getso yana karatu" widths={[480]} sizes="(max-width: 860px) 90vw, 640px" />
+          <Image src={lecture} alt="Dr. Abdullah Getso yana karantarwa a masallaci" widths={[640, 1280]} sizes="(max-width: 860px) 90vw, 680px" />
         </figure>
 
         <article>
@@ -164,8 +164,8 @@ const study = [
   .hero h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.032em; margin: 24px 0 22px; }
   .hero .lead { max-width: 36ch; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .hero-photo { aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; background: var(--soft); }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 30%; }
+  .hero-photo { aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; background: var(--soft); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 
   .facts { list-style: none; margin: clamp(56px, 8vw, 96px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .facts li { background: var(--soft); border-radius: var(--r); padding: 26px 28px; display: flex; flex-direction: column; gap: 4px; }
@@ -195,7 +195,7 @@ const study = [
 
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; }
-    .hero-photo { order: -1; max-width: 420px; aspect-ratio: 5 / 4; }
+    .hero-photo { order: -1; max-width: 440px; aspect-ratio: 1; }
     .facts { grid-template-columns: 1fr; }
     .facts li { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 20px 22px; }
     .facts .k { font-size: 1.375rem; }
