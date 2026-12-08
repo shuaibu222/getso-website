@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookCard from '../../components/BookCard.astro';
+import { getBooks } from '../../lib/drive';
+import { langPaths, t, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const b = t(lang).books;
+const books = await getBooks();
+---
+<Base title={b.title} description={b.description}>
+  <section class="section page-top">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h1 class="title">{b.title}</h1>
+          <p class="lead">{b.lead}</p>
+        </div>
+      </div>
+      {books.length ? (
+        <div class="grid-4">{books.map((book) => <BookCard book={book} />)}</div>
+      ) : (
+        <p class="empty">{b.empty}</p>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-top { padding-top: clamp(40px, 7vw, 88px); }
+</style>

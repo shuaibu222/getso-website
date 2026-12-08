@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import VideoCard from '../../components/VideoCard.astro';
+import BookCard from '../../components/BookCard.astro';
+import { getBooks } from '../../lib/drive';
 import { site } from '../../data/site';
 import { getYouTube } from '../../lib/youtube';
 import { langPaths, localize, t, type Lang } from '../../i18n';
@@ -15,6 +17,7 @@ const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const { videos } = await getYouTube();
 const latest = videos.slice(0, 3);
+const books = (await getBooks()).slice(0, 4);
 ---
 <Base>
   <!-- Hero -->
@@ -95,6 +98,22 @@ const latest = videos.slice(0, 3);
           <a class="link-arrow" href={localize('/bidiyo', lang)}>{d.latest.all} <Icon name="arrow" size={16} class="flip" /></a>
         </div>
         <div class="grid-3">{latest.map((v) => <VideoCard video={v} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <!-- Books -->
+  {books.length > 0 && (
+    <section id="littattafai" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="title">{d.books.homeTitle}</h2>
+            <p class="lead">{d.books.lead}</p>
+          </div>
+          <a class="link-arrow" href={localize('/littattafai', lang)}>{d.books.all} <Icon name="arrow" size={16} class="flip" /></a>
+        </div>
+        <div class="grid-4">{books.map((book) => <BookCard book={book} />)}</div>
       </div>
     </section>
   )}
