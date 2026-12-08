@@ -43,7 +43,7 @@ const PAGE = 24;
       )}
 
       <div class="block">
-        {playlists.length > 0 && <h2 class="sub">{v.newest}</h2>}
+        <h2 class="sub">{v.newest}</h2>
         {videos.length ? (
           <div class="grid-3" id="all-videos">
             {videos.map((vid, i) => <VideoCard video={vid} hidden={i >= PAGE} />)}

@@ -4,7 +4,6 @@
 export const langs = ['ha', 'en', 'ar'] as const;
 export type Lang = (typeof langs)[number];
 
-export const langNames: Record<Lang, string> = { ha: 'Hausa', en: 'English', ar: 'العربية' };
 export const dateLocale: Record<Lang, string> = { ha: 'ha', en: 'en-GB', ar: 'ar' };
 
 // For getStaticPaths: one page per language (Hausa has no prefix).
@@ -33,6 +32,7 @@ const ha = {
   role: 'Masanin Addinin Musulunci',
   description:
     'Dr. Abdullah Muhammad Getso: masani na addinin Musulunci, malami, kuma marubuci daga Kano. Tarihin rayuwarsa, littattafansa da karatuttukansa.',
+  langNames: { ha: 'Hausa', en: 'Turanci', ar: 'Larabci' },
   nav: { home: 'Gida', bio: 'Tarihi', videos: 'Bidiyo', books: 'Littattafai', contact: 'Tuntuɓa' },
   ui: {
     skip: 'Tsallaka zuwa abin ciki',
@@ -131,6 +131,7 @@ const en: Dict = {
   role: 'Islamic scholar',
   description:
     'Dr. Abdullah Muhammad Getso: Islamic scholar, teacher and author from Kano. His life, his books and his lectures.',
+  langNames: { ha: 'Hausa', en: 'English', ar: 'Arabic' },
   nav: { home: 'Home', bio: 'Biography', videos: 'Videos', books: 'Books', contact: 'Contact' },
   ui: {
     skip: 'Skip to content',
@@ -227,6 +228,7 @@ const ar: Dict = {
   role: 'عالم في العلوم الإسلامية',
   description:
     'الدكتور عبد الله محمد غيتسو: عالم في العلوم الإسلامية، ومدرّس، ومؤلّف من كانو. سيرته وكتبه ودروسه.',
+  langNames: { ha: 'الهوسا', en: 'الإنجليزية', ar: 'العربية' },
   nav: { home: 'الرئيسية', bio: 'السيرة', videos: 'المرئيات', books: 'الكتب', contact: 'التواصل' },
   ui: {
     skip: 'انتقل إلى المحتوى',

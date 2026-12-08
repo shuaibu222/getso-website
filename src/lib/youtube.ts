@@ -74,7 +74,8 @@ async function load(): Promise<{ videos: Video[]; playlists: Playlist[] }> {
     const lists = await all('playlists', { part: 'snippet,contentDetails', channelId: site.youtube.channelId });
     const playlists: Playlist[] = [];
     for (const p of lists) {
-      const vids = await playlistVideos(p.id);
+      // One broken playlist must not cost the others.
+      const vids = await playlistVideos(p.id).catch((err) => { console.error('[youtube] playlist', p.id, err); return []; });
       if (!vids.length) continue;
       playlists.push({
         id: p.id,

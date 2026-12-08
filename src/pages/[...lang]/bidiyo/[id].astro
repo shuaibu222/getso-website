@@ -28,6 +28,7 @@ const v = t(lang).videos;
           <Icon name="youtube" size={18} /> {v.openYt}
         </a>
       </div>
+      <h2 class="sr-only">{v.title}</h2>
       <div class="grid-3">
         {playlist.videos.map((v) => <VideoCard video={v} />)}
       </div>

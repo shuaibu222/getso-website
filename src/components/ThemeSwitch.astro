@@ -29,8 +29,11 @@ const options = [
 
 <script>
   const root = document.documentElement;
+  // Storage can be blocked (private mode, cookies off): the switch must still work.
+  const read = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+  const save = (v: string | null) => { try { v ? localStorage.setItem('theme', v) : localStorage.removeItem('theme'); } catch {} };
   function mark() {
-    const current = localStorage.getItem('theme') || 'system';
+    const current = root.dataset.theme || read() || 'system';
     document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.themeSet === current));
     });
@@ -38,8 +41,8 @@ const options = [
   document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((b) => {
     b.addEventListener('click', () => {
       const v = b.dataset.themeSet!;
-      if (v === 'system') { localStorage.removeItem('theme'); delete root.dataset.theme; }
-      else { localStorage.setItem('theme', v); root.dataset.theme = v; }
+      if (v === 'system') { save(null); delete root.dataset.theme; }
+      else { save(v); root.dataset.theme = v; }
       mark();
     });
   });
