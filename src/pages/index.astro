@@ -1,4 +1,188 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import portrait from '../assets/getso-1.jpg';
+import lecture from '../assets/getso-2.jpg';
+
+const facts = [
+  { k: 'PhD', v: 'Nazarin Musulunci, 2013' },
+  { k: 'Madina', v: 'Jami’ar Islamiyya, 1993 – 1997' },
+  { k: 'Kano', v: 'Cibiyar Imam al-Bukhari' },
+];
+
+const study = [
+  { when: '1985 – 1991', what: 'Makarantar Kimiyyar Larabci ta Kano' },
+  { when: '1993 – 1997', what: 'Jami’ar Islamiyya ta Madina: digiri na farko a fannin Shari’a' },
+  { when: '2004', what: 'Digiri na biyu a fannin Nazarin Musulunci' },
+  { when: '2013', what: 'Digiri na uku (PhD) a fannin Nazarin Musulunci' },
+];
 ---
-<Base><section class="section"><div class="wrap"><h1 class="title">Dr. Abdullah Getso</h1></div></section></Base>
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Malami · Marubuci · Mai bincike</span>
+        <h1>{site.name}</h1>
+        <p class="lead">Masani na addinin Musulunci, malami, kuma marubuci. Yana koyarwa da bincike a Kano.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#tarihi">Karanta tarihinsa</a>
+          <a class="btn btn-soft" href="/bidiyo"><Icon name="play" size={16} /> Kalli karatuttuka</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <Image src={portrait} alt={site.name} widths={[400, 650]} sizes="(max-width: 860px) 90vw, 460px" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+
+    <div class="wrap">
+      <ul class="facts">
+        {facts.map((f) => (
+          <li><span class="k">{f.k}</span><span class="v">{f.v}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Biography -->
+  <section id="tarihi" class="section">
+    <div class="wrap bio">
+      <div class="bio-side">
+        <h2 class="title">Tarihin rayuwa</h2>
+        <p class="lead">Asalinsa, karatunsa da ayyukansa.</p>
+      </div>
+
+      <div class="bio-body">
+        <article>
+          <h3>Sunansa da asalinsa</h3>
+          <p>
+            Sunansa shi ne Abdullah ɗan Muhammad ɗan Uthman ɗan Ali ɗan Sabo ɗan Sulaiman wanda aka fi sani
+            da “Gankai” saboda ƙauyen da yake daga cikin garin Katsina. Sulaiman shi ne wanda ya yi hijira da
+            jama’arsa da dabbobinsa daga jihar Katsina, suka zauna a ƙauyen “Talangash” da ke cikin lardin
+            Gwarzo na jihar Kano a yanzu.
+          </p>
+        </article>
+
+        <article>
+          <h3>Lakabi da farkon karatu</h3>
+          <p>
+            An fi saninsa da kunyarsa Abu Jabir da Abu Abdurrahman. Lakabinsa shi ne “Getso”, sunan ƙauyen da
+            Alhaji Khamis (Allah ya jikansa) yake zaune. Ya fara karatun Alƙur’ani da ilimin addini tun yana
+            ƙarami a ƙauyensu Talangash.
+          </p>
+        </article>
+
+        <figure class="bio-photo">
+          <Image src={lecture} alt="Dr. Abdullah Getso yana karatu" widths={[480]} sizes="(max-width: 860px) 90vw, 640px" />
+        </figure>
+
+        <article>
+          <h3>Ilimi</h3>
+          <ol class="timeline">
+            {study.map((s) => (
+              <li><span class="when">{s.when}</span><span>{s.what}</span></li>
+            ))}
+          </ol>
+        </article>
+
+        <article>
+          <h3>Ayyukansa</h3>
+          <p>
+            Ya yi aiki a matsayin malami a Kwalejin Shari’a da Dokoki ta Ringim, jihar Jigawa. A yanzu yana ci
+            gaba da bincike da koyarwa a Cibiyar Bincike da Fassara ta Imam al-Bukhari ta Kano.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="tuntuba" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="title">Tuntuɓa</h2>
+          <p class="lead">Don tuntuɓar Malam Abdullah ko neman karatuttukansa.</p>
+        </div>
+      </div>
+      <ul class="contact">
+        <li>
+          <span class="c-icon"><Icon name="pin" /></span>
+          <span class="c-label">Wuri</span>
+          <span class="c-value">{site.address}</span>
+        </li>
+        {site.phone && (
+          <li>
+            <span class="c-icon"><Icon name="phone" /></span>
+            <span class="c-label">Waya</span>
+            <a class="c-value" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+          </li>
+        )}
+        {site.email && (
+          <li>
+            <span class="c-icon"><Icon name="mail" /></span>
+            <span class="c-label">Imel</span>
+            <a class="c-value" href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+        )}
+        <li>
+          <span class="c-icon"><Icon name="youtube" /></span>
+          <span class="c-label">YouTube</span>
+          <a class="c-value" href={site.youtube.url} target="_blank" rel="noopener">@DrAbdullahiGetso</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(48px, 9vw, 112px) clamp(56px, 8vw, 104px); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.032em; margin: 24px 0 22px; }
+  .hero .lead { max-width: 36ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .hero-photo { aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; background: var(--soft); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 30%; }
+
+  .facts { list-style: none; margin: clamp(56px, 8vw, 96px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .facts li { background: var(--soft); border-radius: var(--r); padding: 26px 28px; display: flex; flex-direction: column; gap: 4px; }
+  .facts .k { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; }
+  .facts li:first-child .k { color: var(--accent); }
+  .facts .v { color: var(--muted); font-size: 0.9375rem; }
+
+  .bio { display: grid; grid-template-columns: 280px 1fr; gap: clamp(40px, 7vw, 112px); }
+  .bio-side { position: sticky; top: calc(var(--header) + 40px); align-self: start; }
+  .bio-side .lead { margin-top: 12px; }
+  .bio-body { display: flex; flex-direction: column; gap: 48px; max-width: 680px; }
+  .bio-body h3 { font-size: 1.25rem; margin-bottom: 12px; letter-spacing: -0.012em; }
+  .bio-body p { color: var(--text-2); font-size: 1.0625rem; line-height: 1.75; }
+  .bio-photo { margin: 0; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--soft); }
+  .bio-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .timeline li { display: grid; grid-template-columns: 128px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+  .timeline .when { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .contact li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px; align-items: center; background: var(--soft); border-radius: var(--r); padding: 22px 24px; }
+  .c-icon { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--bg); color: var(--accent); }
+  .c-label { font-size: 0.8125rem; color: var(--muted); }
+  .c-value { font-weight: 500; text-decoration: none; }
+  a.c-value:hover { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { order: -1; max-width: 420px; aspect-ratio: 5 / 4; }
+    .facts { grid-template-columns: 1fr; }
+    .facts li { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 20px 22px; }
+    .facts .k { font-size: 1.375rem; }
+    .bio { grid-template-columns: 1fr; gap: 32px; }
+    .bio-side { position: static; }
+  }
+  @media (max-width: 480px) {
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    .actions .btn { flex: 1; }
+  }
+</style>
