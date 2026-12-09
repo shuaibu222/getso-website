@@ -31,23 +31,29 @@ const links = nav.map((n) => ({ label: d.nav[n.key], href: localize(n.href, lang
       <div class="desktop-only"><LangMenu /></div>
       <div class="desktop-only"><ThemeSwitch /></div>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={d.ui.menuOpen} data-open={d.ui.menuOpen} data-close={d.ui.menuClose}>
-        <Icon name="menu" class="i-open" />
-        <Icon name="close" class="i-close" />
+        <span class="bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </div>
 
   <div id="mobile-menu" class="sheet" hidden>
-    <div class="wrap">
+    <div class="wrap sheet-in">
       <nav aria-label={d.ui.mainMenu}>
         <ul>
-          {links.map((n) => (
-            <li><a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a></li>
+          {links.map((n, i) => (
+            <li style={`--i:${i}`}>
+              <a href={n.href} aria-current={n.active ? 'page' : undefined}>
+                <span>{n.label}</span>
+                <Icon name="arrow" size={20} class="flip" />
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
-      <div class="sheet-row"><span>{d.ui.language}</span><LangSwitch /></div>
-      <div class="sheet-row"><span>{d.ui.themeLabel}</span><ThemeSwitch /></div>
+      <div class="settings" style={`--i:${links.length}`}>
+        <div class="sheet-row"><span>{d.ui.language}</span><LangSwitch /></div>
+        <div class="sheet-row"><span>{d.ui.themeLabel}</span><ThemeSwitch /></div>
+      </div>
     </div>
   </div>
 </header>
@@ -75,22 +81,53 @@ const links = nav.map((n) => ({ label: d.nav[n.key], href: localize(n.href, lang
   .nav a[aria-current='page'] { color: var(--accent); font-weight: 500; }
 
   .end { display: flex; align-items: center; gap: 8px; }
-  .menu-btn {
-    display: none; place-items: center; width: 42px; height: 42px;
-    border: 0; border-radius: 12px; background: var(--soft); cursor: pointer;
-  }
-  .menu-btn .i-close { display: none; }
-  .menu-btn[aria-expanded='true'] .i-open { display: none; }
-  .menu-btn[aria-expanded='true'] .i-close { display: block; }
 
-  .sheet { border-top: 1px solid var(--line); padding-block: 8px 24px; max-height: calc(100dvh - var(--header)); overflow-y: auto; }
+  /* Menu button: a long line over a short one, set to the reading end. Opens into a cross. */
+  .menu-btn {
+    display: none; place-items: center; width: 44px; height: 44px; flex: none;
+    border: 0; border-radius: 14px; background: var(--soft); color: var(--text); cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .bars { position: relative; display: block; width: 20px; height: 12px; }
+  .bars span {
+    position: absolute; inset-inline-end: 0; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1), top 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .bars span:first-child { top: 1px; width: 20px; }
+  .bars span:last-child { top: 9px; width: 11px; }
+  .menu-btn:hover .bars span:last-child { width: 20px; }
+  .menu-btn[aria-expanded='true'] { background: var(--text); color: var(--bg); }
+  .menu-btn[aria-expanded='true'] .bars span { top: 5px; width: 20px; }
+  .menu-btn[aria-expanded='true'] .bars span:first-child { transform: rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .bars span:last-child { transform: rotate(-45deg); }
+
+  /* Full-screen menu under the bar. Absolute, not fixed: the bar's blur filter would trap a fixed child. */
+  .sheet {
+    position: absolute; top: 100%; inset-inline: 0; height: calc(100dvh - var(--header)); z-index: 49;
+    background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .sheet-in { display: flex; flex-direction: column; gap: 28px; min-height: 100%; padding-block: 12px max(28px, env(safe-area-inset-bottom)); }
   .sheet ul { list-style: none; margin: 0; padding: 0; }
+  .sheet li, .settings { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 45ms + 40ms); }
   .sheet a {
-    display: block; padding: 14px 4px; font-size: 1.125rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 2px; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
     text-decoration: none; border-bottom: 1px solid var(--line);
   }
+  .sheet a :global(svg) { color: var(--muted); transition: transform 0.2s ease, color 0.2s ease; }
+  .sheet a:hover :global(svg), .sheet a[aria-current='page'] :global(svg) { color: var(--accent); }
   .sheet a[aria-current='page'] { color: var(--accent); }
-  .sheet-row { display: flex; align-items: center; justify-content: space-between; padding: 18px 4px 0; color: var(--muted); font-size: 0.9375rem; }
+  .settings { margin-top: auto; background: var(--soft); border-radius: var(--r); padding: 6px 16px; }
+  .sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; color: var(--muted); font-size: 0.9375rem; }
+  .sheet-row + .sheet-row { border-top: 1px solid var(--line); }
+  .settings :global(.langs), .settings :global(.theme) { background: var(--bg); }
+  :global(html.menu-open) { overflow: hidden; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bars span, .menu-btn { transition: none; }
+    .sheet li, .settings { animation: none; }
+  }
 
   @media (max-width: 1080px) {
     .nav, .desktop-only { display: none; }
@@ -106,9 +143,12 @@ const links = nav.map((n) => ({ label: d.nav[n.key], href: localize(n.href, lang
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', (open ? btn.dataset.close : btn.dataset.open) || '');
     sheet.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
   }
   btn.addEventListener('click', () => setOpen(sheet.hidden));
   sheet.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  // Close if the screen grows past the phone layout (rotate, resize).
+  matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !sheet.hidden) { setOpen(false); btn.focus(); }
   });

@@ -1,10 +1,11 @@
 # Progress
 
-## Status (2026-12-08)
+## Status (2026-12-09)
 - Rebuilt from the 2023 single HTML page to Astro 7. Pushed to main. Not deployed yet.
 - Pages: home (hero, facts, biography, latest videos, books, contact), /bidiyo, /bidiyo/[playlist], /littattafai, 404.
 - Languages: Hausa `/`, English `/en/`, Arabic `/ar/` (right-to-left). Words in `src/i18n/index.ts`.
 - Look: Onest font, bright blue accent (#0071e3 fill, #0066cc text, #3b9bff dark), white/grey like Asyyl RMS, no shadows, squircle corners. System/Light/Dark switch.
+- Mobile: own menu button (long line over short, turns into a cross), full-screen menu sheet. Book cards: grey card, blue Read pill + round download button, 2 per row on phones.
 - Photos: 1080p frames from his own YouTube lectures, light colour grade (ffmpeg: denoise, slight sharpen, saturation 0.86, warm, soft vignette).
 
 ## Key decisions

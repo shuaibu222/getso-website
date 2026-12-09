@@ -101,6 +101,12 @@ button { font: inherit; color: inherit; }
 
 .grid-3 { display: grid; gap: clamp(16px, 2.4vw, 28px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .grid-4 { display: grid; gap: clamp(16px, 2.4vw, 24px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+/* Tablets: smaller minimums so a row of 3 videos or 4 books stays whole (no lonely last card). */
+@media (max-width: 1000px) {
+  .grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+}
+@media (max-width: 560px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
 .empty { background: var(--soft); border-radius: var(--r); padding: 40px; color: var(--muted); text-align: center; }
 

@@ -7,22 +7,70 @@ const { book } = Astro.props;
 const b = t(langFromUrl(Astro.url)).books;
 ---
 <article class="book">
-  <a class="cover" href={book.view} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-    <img src={book.cover} alt="" loading="lazy" decoding="async" width="480" height="640" referrerpolicy="no-referrer" />
+  <a class="stage" href={book.view} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <span class="cover">
+      <img src={book.cover} alt="" loading="lazy" decoding="async" width="480" height="640" referrerpolicy="no-referrer" />
+    </span>
   </a>
-  <h3 class="b-title" dir="auto">{book.title}</h3>
-  <div class="b-actions">
-    <a class="btn btn-line btn-sm" href={book.view} target="_blank" rel="noopener">{b.open}<span class="sr-only">: {book.title}</span></a>
-    <a class="btn btn-line btn-sm" href={book.download} rel="noopener"><Icon name="download" size={16} /> {b.download}<span class="sr-only">: {book.title}</span></a>
+  <div class="body">
+    <h3 class="b-title" dir="auto" title={book.title}>{book.title}</h3>
+    <div class="b-actions">
+      <a class="b-read" href={book.view} target="_blank" rel="noopener">{b.open}<span class="sr-only">: {book.title}</span></a>
+      <a class="b-dl" href={book.download} rel="noopener" title={b.download}>
+        <Icon name="download" size={18} />
+        <span class="sr-only">{b.download}: {book.title}</span>
+      </a>
+    </div>
   </div>
 </article>
 
 <style>
-  .book { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .cover { display: block; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; background: var(--soft); border: 1px solid var(--line); }
-  .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  .cover:hover img { transform: scale(1.03); }
-  .b-title { font-size: 1rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.005em; }
-  .b-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-  @media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
+  /* One card: the cover sits on a grey stage, title and actions under it. */
+  .book {
+    display: flex; flex-direction: column; min-width: 0;
+    background: var(--soft); border-radius: var(--r-lg); overflow: hidden;
+    transition: background-color 0.25s ease;
+  }
+  .book:hover { background: var(--soft-2); }
+
+  .stage { display: block; padding: clamp(14px, 3vw, 24px) clamp(14px, 3vw, 24px) 0; }
+  .cover {
+    position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden;
+    border-radius: 6px 10px 10px 6px; background: var(--bg);
+    outline: 1px solid var(--line); outline-offset: -1px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* A soft spine along the binding edge, so a flat page reads as a book. */
+  .cover::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.02) 7%, transparent 12%);
+  }
+  :global([dir='rtl']) .cover { border-radius: 10px 6px 6px 10px; }
+  :global([dir='rtl']) .cover::after { transform: scaleX(-1); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .book:hover .cover { transform: translateY(-4px); }
+
+  .body { display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 16px clamp(14px, 3vw, 20px) clamp(14px, 3vw, 20px); }
+  .b-title {
+    font-size: 1rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  :global(:root[lang='ar']) .b-title { font-size: 1.0625rem; line-height: 1.7; }
+  .b-actions { display: flex; gap: 8px; margin-top: auto; }
+  .b-read, .b-dl {
+    display: inline-flex; align-items: center; justify-content: center; height: 40px;
+    border-radius: 999px; font-size: 0.875rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .b-read { flex: 1; min-width: 0; padding: 0 16px; background: var(--fill); color: var(--on-fill); }
+  .b-read:hover { background: var(--fill-hover); }
+  .b-dl { flex: none; width: 40px; background: var(--bg); color: var(--accent); }
+  .b-dl:hover { background: var(--accent); color: var(--bg); }
+
+  @media (max-width: 560px) {
+    .b-title { font-size: 0.9375rem; }
+    .b-read, .b-dl { height: 38px; }
+    .b-dl { width: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .book, .cover { transition: none; } .book:hover .cover { transform: none; } }
 </style>
